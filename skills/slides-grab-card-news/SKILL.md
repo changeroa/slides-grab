@@ -14,18 +14,22 @@ Reuse the existing slides-grab plan/design/export workflow, but generate **squar
 
 ## Workflow
 1. Reuse the normal outline process from `slides-grab-plan`.
-2. During design and review, keep every card at **720pt x 720pt** and run:
+2. If the user provides an Instagram / Threads / web card-news reference URL or a screenshot path, initialize a slide-flavored reference design file, then inspect the reference visually and complete it before outlining:
+   - `slides-grab import-card-reference <url-or-image> --slides-dir <path>`
+   - Fill the generated `<path>/DESIGN.card-news.md` with palette, typography, layout rhythm, components, signature elements, and avoid rules.
+   - Set `style: ./DESIGN.card-news.md` in `slide-outline.md` so the design stage treats it as the authoritative custom style.
+3. During design and review, keep every card at **720pt x 720pt** and run:
    - `slides-grab validate --slides-dir <path> --mode card-news`
    - `slides-grab build-viewer --slides-dir <path> --mode card-news`
    - `slides-grab edit --slides-dir <path> --mode card-news`
-3. During export, **default to per-slide PNG** for Instagram-ready output:
+4. During export, **default to per-slide PNG** for Instagram-ready output:
    - `slides-grab png --slides-dir <path> --slide-mode card-news --resolution 2160p`
    - Optional `--output-dir <path>/out-png` to choose the output folder (defaults to `<slides-dir>/out-png`).
-4. Only produce PDF/PPTX/Figma when the user explicitly asks for it:
+5. Only produce PDF/PPTX/Figma when the user explicitly asks for it:
    - `slides-grab pdf --slides-dir <path> --slide-mode card-news --output <name>.pdf`
    - `slides-grab convert --slides-dir <path> --mode card-news --output <name>.pptx` (**experimental / unstable**)
    - `slides-grab figma --slides-dir <path> --mode card-news --output <name>-figma.pptx` (**experimental / unstable**)
-5. Remind the user that PPTX/Figma exports remain experimental / unstable.
+6. Remind the user that PPTX/Figma exports remain experimental / unstable.
 
 ## Rules
 - Optimize layouts for square Instagram-style card news, not 16:9 slides.

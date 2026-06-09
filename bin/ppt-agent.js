@@ -362,6 +362,41 @@ program
   });
 
 program
+  .command('import-card-reference')
+  .description('Initialize a card-news DESIGN.card-news.md from a visual reference URL or screenshot path')
+  .argument('<source>', 'Instagram / Threads / web URL, or a local screenshot/reference path')
+  .option('--slides-dir <path>', 'Slides directory used to choose the default output path', 'slides')
+  .option('--output <path>', 'Output design markdown path (default: <slides-dir>/DESIGN.card-news.md)')
+  .option('--title <text>', 'Title for the generated design source', 'Card News Reference Style')
+  .option('--force', 'Overwrite an existing output file', false)
+  .action(async (source, options = {}) => {
+    try {
+      const {
+        buildCardReferenceDesignMarkdown,
+        resolveCardReferenceOutputPath,
+        saveCardReferenceDesign,
+      } = await import('../src/card-reference.js');
+      const outputPath = resolveCardReferenceOutputPath({
+        slidesDir: options.slidesDir,
+        output: options.output,
+      });
+      const markdown = buildCardReferenceDesignMarkdown({
+        source,
+        title: options.title,
+      });
+      const savedPath = saveCardReferenceDesign({
+        outputPath,
+        markdown,
+        force: Boolean(options.force),
+      });
+      console.log(`Saved card-news reference design to ${savedPath}`);
+      console.log('Inspect the reference visually, complete the blanks, then set "style: ./DESIGN.card-news.md" in slide-outline.md.');
+    } catch (error) {
+      reportCliError(error);
+    }
+  });
+
+program
   .command('show-design')
   .description('Parse a local design markdown file (DESIGN.slides.md preferred, falls back to DESIGN.md) or a bundled style id and print the slides-grab design summary the agent will use')
   .argument('<ref>', 'Path to DESIGN.slides.md / DESIGN.md / a directory containing one, or a bundled style id (e.g. glassmorphism)')

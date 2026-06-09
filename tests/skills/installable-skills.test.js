@@ -197,6 +197,7 @@ test('slides-grab card-news skill documents square Instagram workflow via packag
   assert.match(text, /--mode card-news|--slide-mode card-news/);
   assert.match(text, /slides-grab validate/i);
   assert.match(text, /slides-grab build-viewer/i);
+  assert.match(text, /slides-grab import-card-reference/i);
 });
 
 test('beautiful-slide-defaults declares the system before designing (issue #66)', () => {
